@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile – Eniola</title>
+
+<style>
+  /* GOOGLE FONT */
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+  /* ANIMATED BACKGROUND */
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #5A00FF, #FF0099, #00E1FF);
+    background-size: 400% 400%;
+    animation: backgroundShift 10s ease infinite;
+    color: white;
+  }
+
+  @keyframes backgroundShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* FLOATING STARS EFFECT */
+  .floating-stars {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events: none;
+    overflow:hidden;
+  }
+
+  .star {
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation: starFloat 10s linear infinite;
+    opacity:0.7;
+  }
+
+  @keyframes starFloat {
+    0% { transform: translateY(0px); opacity:0.6; }
+    100% { transform: translateY(-100vh); opacity:0; }
+  }
+
+  /* NAVBAR */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    padding: 15px 30px;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  nav a {
+    color: #ffe26f;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 20px;
+    font-weight: 600;
+    transition: 0.4s;
+  }
+
+  nav a:hover {
+    color: white;
+    text-shadow: 0 0 10px white;
+    transform: translateY(-3px);
+  }
+
+  /* CONTAINER CARD */
+  .card {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 40px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    animation: fadeUp 1.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PROFILE IMAGE */
+  .profile {
+    text-align: center;
+  }
+
+  .profile img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ffe26f;
+    box-shadow: 0 0 20px rgba(255,226,111,0.8);
+    animation: popIn 1s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.2); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  h1 {
+    color: #ffe26f;
+    text-shadow: 0 0 10px #ffe26f;
+    text-align: center;
+  }
+
+  h2 {
+    color: #f4ffcc;
+    text-shadow: 0 0 8px #fff;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  /* GLOW BUTTON */
+  .glow-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    margin-top: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+    background: #ffe26f;
+    border-radius: 40px;
+    box-shadow: 0 0 15px #ffe26f;
+    border: none;
+    transition: 0.4s;
+    cursor: pointer;
+  }
+
+  .glow-btn:hover {
+    background: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 25px white;
+  }
+
+  /* MOBILE RESPONSIVE */
+  @media(max-width:760px){
+    nav {
+      flex-direction: column;
+      text-align: center;
+    }
+    .card {
+      padding: 25px;
+      margin: 20px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING STARS -->
+<div class="floating-stars">
+  <script>
+    for (let i = 0; i < 40; i++) {
+      let star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDuration = 5 + Math.random() * 10 + "s";
+      star.style.opacity = Math.random();
+      document.querySelector(".floating-stars").appendChild(star);
+    }
+  </script>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div style="font-size:23px; font-weight:bold; color:white;">✨ My Profile [Eni]</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="video.html">Video</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- MAIN CARD -->
+<div class="card">
+
+  <div class="profile">
+    <img src="IMG-20251002-WA0055.jpg" alt="Eniola">
+  </div>
+
+  <h1>Hi, I'm Adenariwo Eniola 👋</h1>
+
+  <h2>Information Technology Student • Babcock University</h2>
+
+  <p>I'm a passionate <b>200 Level IT Student</b> who loves creativity, building modern web experiences and Data Analysis.</p>
+
+  <p>My dream is to become a certified IT professional and create amazing digital projects.</p>
+
+  <p><b>Name:</b> Adenariwo Eniola Oladele</p>
+  <p><b>Matric No:</b> 24/1634</p>
+
+  <h2>Frontend Developer . Data Analysis. Bro Code ..</h2>
+
+  <center>
+    <button class="glow-btn" onclick="changeBg()"> Change Background</button>
+  </center>
+
+</div>
+
+<script>
+  /* RANDOM BACKGROUND CHANGER */
+  function changeBg() {
+    let colors = [
+      "#ff9a9e", "#a18cd1", "#fad0c4", "#fbc2eb",
+      "#84fab0", "#8fd3f4", "#fccb90", "#90f7ec",
+      "#ff6ec4", "#7873f5", "#42e695"
+    ];
+    document.body.style.background = colors[Math.floor(Math.random()*colors.length)];
+  }
+</script>
+
+</body>
+</html>
